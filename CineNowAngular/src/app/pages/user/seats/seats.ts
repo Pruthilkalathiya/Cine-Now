@@ -139,69 +139,66 @@ export class SeatsComponent {
 
   }
 
-  handleBooking() {
+handleBooking() {
 
-    if (!isPlatformBrowser(this.platformId)) return;
+  if (!isPlatformBrowser(this.platformId)) return;
 
-    if (this.selectedSeats.length === 0) {
-
-      alert("Please select seats");
-
-      return;
-
-    }
-
-    const movieName =
-      localStorage.getItem("selectedMovie");
-
-    if (!movieName) {
-
-      alert("Movie not selected");
-
-      return;
-
-    }
-
-    const bookingData = {
-
-      movieName: movieName,
-
-      cinemaName: "INOX Cinema",
-
-      showTime: new Date().toLocaleTimeString(),
-
-      date: new Date().toLocaleDateString(),
-
-      seats: this.selectedSeats.map(s => s.id),
-
-      totalPrice: this.totalPrice
-
-    };
-
-    this.http.post(
-      `${this.API_URL}/bookings`,
-      bookingData,
-      { withCredentials: true }
-    ).subscribe({
-
-      next: () => {
-
-        alert("Booking Successful");
-
-        this.router.navigate(['/my-booking']);
-
-      },
-
-      error: () => {
-
-        alert("Please login first");
-
-        this.router.navigate(['/login']);
-
-      }
-
-    });
-
+  if (this.selectedSeats.length === 0) {
+    alert("Please select seats");
+    return;
   }
+
+  const selectedShow =
+    JSON.parse(localStorage.getItem("selectedShow") || "{}");
+
+  const bookingData = {
+
+    movieName:
+      localStorage.getItem("selectedMovie") || "Movie",
+
+    cinemaName:
+      selectedShow.showName || "INOX Cinema",
+
+    showTime:
+      selectedShow.time || "",
+
+    date:
+      selectedShow.date || "",
+
+    seats:
+      this.selectedSeats.map(s => s.id),
+
+    totalPrice:
+      this.totalPrice
+
+  };
+
+this.http.post(
+  "http://localhost:5000/bookings",
+  bookingData,
+  { withCredentials: true }
+).subscribe({
+
+    next: (res) => {
+
+      console.log("Booking saved:", res);
+
+      alert("Booking Successful");
+
+      this.router.navigate(['/my-booking']);
+
+    },
+
+    error: (err) => {
+
+      console.error("Booking error:", err);
+
+      alert("Booking failed");
+
+    }
+
+  });
+
+}
 
 }

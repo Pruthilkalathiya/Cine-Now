@@ -1,21 +1,16 @@
 import {
   Component,
-  OnInit,
-  inject,
-  PLATFORM_ID
+  OnInit
 } from '@angular/core';
 
 import {
-  CommonModule,
-  isPlatformBrowser
+  CommonModule
 } from '@angular/common';
 
 import {
   HttpClient,
   HttpClientModule
 } from '@angular/common/http';
-
-import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-my-booking',
@@ -26,37 +21,24 @@ import { Router } from '@angular/router';
 })
 export class MyBookingComponent implements OnInit {
 
-  API_URL = "http://localhost:5000";
-
   bookings: any[] = [];
-
-  errorMessage = "";
 
   loading = true;
 
-  private platformId = inject(PLATFORM_ID);
+  errorMessage = "";
 
-  constructor(
-    private http: HttpClient,
-    private router: Router
-  ) {}
+  constructor(private http: HttpClient) {}
 
   ngOnInit(): void {
 
-    if (!isPlatformBrowser(this.platformId)) return;
-
-    this.loadBookings();
-
-  }
-
-  loadBookings() {
-
     this.http.get<any[]>(
-      `${this.API_URL}/api/bookings`,
-      { withCredentials: true }
+      "http://localhost:5000/api/bookings",
+      { withCredentials: true }   // ⭐ MUST
     ).subscribe({
 
       next: (data) => {
+
+        console.log("Bookings received:", data);
 
         this.bookings = data;
 
@@ -66,21 +48,11 @@ export class MyBookingComponent implements OnInit {
 
       error: (err) => {
 
-        console.error(err);
+        console.log("Error:", err);
+
+        this.errorMessage = "Failed to load bookings";
 
         this.loading = false;
-
-        if (err.status === 401) {
-
-          alert("Please login first");
-
-          this.router.navigate(['/login']);
-
-        } else {
-
-          this.errorMessage = "Failed to load bookings";
-
-        }
 
       }
 

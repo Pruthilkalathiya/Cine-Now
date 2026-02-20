@@ -1,10 +1,166 @@
-.shows-container {
-  padding: 20px;
+.shows-wrapper {
+  padding: 40px 80px;
 }
 
+.page-title {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: white;
+}
+
+/* CARD */
+
 .show-card {
-  background: #f3f3f3;
-  padding: 15px;
+
+  background: #ffffff;
+
+  border-radius: 20px;
+
+  padding: 25px 30px;
+
+  margin-bottom: 25px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  box-shadow:
+    0 10px 25px rgba(0,0,0,0.12);
+
+  transition: 0.3s ease;
+
+}
+
+.show-card:hover {
+
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 15px 35px rgba(0,0,0,0.18);
+
+}
+
+/* LEFT */
+
+.show-left {
+
+  display: flex;
+  align-items: center;
+  gap: 25px;
+
+}
+
+/* LOGO */
+
+.logo-box {
+
+  width: 85px;
+  height: 85px;
+
+  border-radius: 18px;
+
+  overflow: hidden;
+
+  background: #f8f9fa;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+}
+
+.logo-box img {
+
+  width: 75%;
+  height: auto;
+
+}
+
+/* INFO */
+
+.show-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.cinema-name {
+
+  font-size: 20px;
+  font-weight: 700;
+
+  color: #111827;  /* DARK COLOR FIX */
+
   margin-bottom: 10px;
-  border-radius: 8px;
+
+}
+
+/* FEATURES */
+
+.features {
+
+  display: flex;
+  gap: 20px;
+
+}
+
+.feature {
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font-size: 14px;
+  font-weight: 500;
+
+}
+
+.feature img {
+  width: 20px;
+}
+
+.fnb span {
+  color: #f59e0b;
+}
+
+.mticket span {
+  color: #10b981;
+}
+
+/* RIGHT SIDE BUTTONS */
+
+.show-times {
+
+  display: flex;
+  gap: 15px;
+
+}
+
+.time-btn {
+
+  background: #10b981;
+
+  color: white;
+
+  border: none;
+
+  padding: 10px 22px;
+
+  border-radius: 30px;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.25s ease;
+
+}
+
+.time-btn:hover {
+
+  background: #059669;
+
+  transform: scale(1.07);
+
 }

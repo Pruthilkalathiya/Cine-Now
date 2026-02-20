@@ -1,8 +1,12 @@
-<app-date-picker
-  [selectedDate]="selectedDate"
-  (dateChange)="onDateChange($event)">
-</app-date-picker>
+<div class="book-movie-container">
 
-<app-movie-shows
-  [date]="selectedDate">
-</app-movie-shows>
+  <app-date-picker
+    [selectedDate]="selectedDate"
+    (dateChange)="onDateChange($event)">
+  </app-date-picker>
+
+  <app-movie-shows
+    [date]="selectedDate">
+  </app-movie-shows>
+
+</div>
