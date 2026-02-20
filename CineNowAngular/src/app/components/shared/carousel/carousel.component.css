@@ -1,28 +1,36 @@
 .carousel-container {
-  width: 100vw;          /* full viewport width */
+  width: 100vw;
   height: calc(100vh - 70px);
   margin-top: 70px;
   position: relative;
   overflow: hidden;
-  left: 50%;
-  transform: translateX(-50%);
 }
 
-/* Image styling */
+/* Wrapper */
+.carousel-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Images */
 .carousel-image {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
-  display: none;
-  transition: opacity 0.7s ease-in-out;
+
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
 }
 
 .carousel-image.active {
-  display: block;
+  opacity: 1;
 }
 
-/* Dark cinematic overlay */
+/* Dark overlay */
 .carousel-container::after {
   content: '';
   position: absolute;
@@ -75,7 +83,7 @@
   box-shadow: 0 10px 25px rgba(0,0,0,0.5);
 }
 
-/* Slider dots */
+/* Dots */
 .dots {
   position: absolute;
   bottom: 25px;

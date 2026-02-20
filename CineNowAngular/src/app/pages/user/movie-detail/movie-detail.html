@@ -36,24 +36,27 @@
         </span>
       </div>
 
-      <!-- Trailer -->
-      <a
-        *ngIf="movie.trailerLink"
-        [href]="movie.trailerLink"
-        target="_blank"
-        class="trailer"
-      >
-        Watch Trailer
-      </a>
+      <!-- Action Buttons -->
+<div class="action-buttons">
 
-      <!-- Book Button (User only) -->
-      <button
-        *ngIf="role !== 'admin'"
-        class="book-btn"
-        (click)="bookNow()"
-      >
-        Book Now
-      </button>
+  <a
+    *ngIf="movie.trailerLink"
+    [href]="movie.trailerLink"
+    target="_blank"
+    class="trailer-btn"
+  >
+    ▶ Watch Trailer
+  </a>
+
+  <button
+    *ngIf="role !== 'admin'"
+    class="book-btn"
+    (click)="bookNow()"
+  >
+    🎟 Book Now
+  </button>
+
+</div>
 
     </div>
 

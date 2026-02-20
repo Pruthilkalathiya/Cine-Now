@@ -99,7 +99,7 @@ export class MovieDetailComponent implements OnInit {
       this.movie.movieName
     );
 
-    this.router.navigate(['/seats']);
+    this.router.navigate(['/book-movie']);
 
   }
 

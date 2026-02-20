@@ -4,23 +4,19 @@
     <img
       *ngFor="let image of images; let i = index"
       [src]="image"
-      [class.active]="i === currentIndex"
       class="carousel-image"
+      [class.active]="i === currentIndex"
     />
   </div>
 
   <div class="hero-text">
-  <h1>Experience Movies Like Never Before</h1>
-  <p>Book tickets instantly • Choose seats • Enjoy cinema</p>
-  <button routerLink="/services">
-  Explore Now
-</button>
+    <h1>Experience Movies Like Never Before</h1>
+    <p>Book tickets instantly • Choose seats • Enjoy cinema</p>
+    <button routerLink="/services">
+      Explore Now
+    </button>
+  </div>
 
-
-</div>
-
-
-  <!-- Dots -->
   <div class="dots">
     <span
       *ngFor="let image of images; let i = index"

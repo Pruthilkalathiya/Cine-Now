@@ -1,30 +1,47 @@
-<div class="container">
+<div class="seat-page">
 
-  <div *ngFor="let section of seatSections" class="section">
+  <!-- Screen -->
+  <div class="screen-container">
+    <div class="screen"></div>
+    <p class="screen-text">SCREEN</p>
+  </div>
 
-    <h2>{{ section.name }} - Rs.{{ section.price }}</h2>
 
-    <div *ngFor="let rowData of section.rows" class="row">
+  <!-- Sections -->
+  <div class="sections">
 
-      <span class="row-label">{{ rowData.row }}</span>
+    <div *ngFor="let section of seatSections" class="section-card">
 
-      <div class="seats">
+      <h2 class="section-title">
+        {{ section.name }}
+        <span class="price">Rs.{{ section.price }}</span>
+      </h2>
 
-        <button
-          *ngFor="let seat of [].constructor(totalSeats); let i = index"
+      <div *ngFor="let rowData of section.rows" class="row">
 
-          [disabled]="isBooked(rowData, i+1)"
+        <span class="row-label">
+          {{ rowData.row }}
+        </span>
 
-          (click)="toggleSeat(section.name, rowData.row, i+1, section.price, rowData)"
+        <div class="seats">
 
-          [class.booked]="isBooked(rowData, i+1)"
+          <button
+            *ngFor="let seat of [].constructor(totalSeats); let i = index"
 
-          [class.selected]="isSelected(section.name, rowData.row, i+1)"
+            [disabled]="isBooked(rowData, i+1)"
 
-          [class.available]="!isBooked(rowData, i+1) && !isSelected(section.name, rowData.row, i+1)"
-        >
-          {{ i+1 }}
-        </button>
+            (click)="toggleSeat(section.name, rowData.row, i+1, section.price, rowData)"
+
+            [class.booked]="isBooked(rowData, i+1)"
+
+            [class.selected]="isSelected(section.name, rowData.row, i+1)"
+
+            [class.available]="!isBooked(rowData, i+1) && !isSelected(section.name, rowData.row, i+1)"
+          >
+            {{ i+1 }}
+          </button>
+
+        </div>
 
       </div>
 
@@ -32,17 +49,27 @@
 
   </div>
 
-  <div class="summary">
 
-    <h3>Selected Seats:</h3>
+  <!-- Floating Booking Summary -->
+  <div class="booking-card">
 
-    <p>{{ selectedSeatNames }}</p>
+    <div class="booking-content">
 
-    <h3>Total Price: Rs. {{ totalPrice }}</h3>
+      <div>
+        <h3>Selected Seats</h3>
+        <p>{{ selectedSeatNames }}</p>
+      </div>
 
-    <button class="book-btn" (click)="handleBooking()">
-      Book Now
-    </button>
+      <div>
+        <h3>Total</h3>
+        <p class="price-text">Rs. {{ totalPrice }}</p>
+      </div>
+
+      <button class="book-btn" (click)="handleBooking()">
+        Book Tickets
+      </button>
+
+    </div>
 
   </div>
 
