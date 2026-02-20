@@ -2,7 +2,8 @@ import {
   Component,
   OnInit,
   inject,
-  PLATFORM_ID
+  PLATFORM_ID,
+  ChangeDetectorRef
 } from '@angular/core';
 
 import {
@@ -30,8 +31,6 @@ export class MovieDetailComponent implements OnInit {
 
   role: string | null = null;
 
-  isAdmin: boolean = false;
-
   private platformId = inject(PLATFORM_ID);
 
   API_URL = "http://localhost:5000";
@@ -39,62 +38,52 @@ export class MovieDetailComponent implements OnInit {
   constructor(
     private http: HttpClient,
     private route: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private cdr: ChangeDetectorRef   // ✅ FIX
   ) {}
 
   ngOnInit(): void {
 
-  if (!isPlatformBrowser(this.platformId)) return;
+    if (!isPlatformBrowser(this.platformId)) return;
 
-  this.role = localStorage.getItem('role');
+    this.role = localStorage.getItem('role');
 
-  const movieName = this.route.snapshot.paramMap.get('name');
+    this.route.paramMap.subscribe(params => {
 
-  if (!movieName) {
+      const movieName = params.get('name');
 
-    console.error("No movie name in URL");
-    return;
+      if (!movieName) return;
 
-  }
+      console.log("Loading movie:", movieName);
 
-  console.log("Loading movie:", movieName);
+      this.http.get<any>(
+        `${this.API_URL}/api/movies?name=${encodeURIComponent(movieName)}`
+      )
+      .subscribe({
 
-  this.http.get<any>(
-    `${this.API_URL}/api/movies?name=${encodeURIComponent(movieName)}`
-  )
-  .subscribe({
+        next: (data) => {
 
-    next: (data) => {
+          console.log("Movie received:", data);
 
-      console.log("Movie received:", data);
+          this.movie = data;
 
-      this.movie = data;
+          // ✅ FORCE UI REFRESH
+          this.cdr.detectChanges();
 
-    },
+        },
 
-    error: (err) => {
+        error: (err) => {
 
-      console.error("Movie load failed:", err);
+          console.error("Error:", err);
 
-      this.movie = null;
+        }
 
-    }
+      });
 
-  });
-
-}
-
-
-  // ✅ Poster full URL
-  getPosterUrl(): string {
-
-    if (!this.movie?.poster) return '';
-
-    return `${this.API_URL}/upload/${this.movie.poster}`;
+    });
 
   }
 
-  // ✅ Cast array
   get castArray(): string[] {
 
     if (!this.movie?.cast) return [];
@@ -103,10 +92,7 @@ export class MovieDetailComponent implements OnInit {
 
   }
 
-  // ✅ Book movie
-  bookNow() {
-
-    if (!isPlatformBrowser(this.platformId)) return;
+  bookNow(): void {
 
     localStorage.setItem(
       "selectedMovie",
