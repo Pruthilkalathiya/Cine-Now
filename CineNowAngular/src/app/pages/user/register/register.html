@@ -1,0 +1,46 @@
+<div class="container">
+  <form (ngSubmit)="handleSubmit()" #registerForm="ngForm" class="register-form">
+
+    <h2>Register</h2>
+
+    <input
+      type="text"
+      name="username"
+      [(ngModel)]="form.username"
+      placeholder="Username"
+      required
+    />
+
+    <input
+      type="email"
+      name="email"
+      [(ngModel)]="form.email"
+      placeholder="Email"
+      required
+    />
+
+    <input
+      type="password"
+      name="password"
+      [(ngModel)]="form.password"
+      placeholder="Password"
+      required
+    />
+
+    <input
+      type="password"
+      name="cpassword"
+      [(ngModel)]="form.cpassword"
+      placeholder="Confirm Password"
+      required
+    />
+
+    <button type="submit">Register</button>
+
+    <p>
+      Already have an account?
+      <a routerLink="/login">Login</a>
+    </p>
+
+  </form>
+</div>

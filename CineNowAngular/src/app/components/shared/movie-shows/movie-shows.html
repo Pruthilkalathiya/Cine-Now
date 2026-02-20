@@ -1,0 +1,8 @@
+<div class="shows-container">
+  <h3>Shows for {{ date }}</h3>
+
+  <div *ngFor="let show of shows" class="show-card">
+    <h4>{{ show.movie }}</h4>
+    <p>Time: {{ show.time }}</p>
+  </div>
+</div>

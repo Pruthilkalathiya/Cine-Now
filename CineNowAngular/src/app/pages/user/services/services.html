@@ -1,0 +1,49 @@
+<div class="container">
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <h1>Our Services</h1>
+    <p>
+      We make your movie experience smoother, faster, and more enjoyable with
+      our easy-to-use services. From ticket booking to food, we’ve got you covered.
+    </p>
+  </div>
+
+  <!-- Services Grid -->
+  <div class="services-grid">
+
+    <div
+      *ngFor="let s of services"
+      class="service-card"
+    >
+      <div class="icon">{{ s.icon }}</div>
+      <h2>{{ s.title }}</h2>
+      <p>{{ s.description }}</p>
+    </div>
+
+  </div>
+
+  <!-- Why Choose Us -->
+  <div class="why-section">
+    <h2>Why Choose Us?</h2>
+
+    <ul>
+      <li>✅ Simple and fast booking process</li>
+      <li>✅ Best deals and offers on tickets</li>
+      <li>✅ Real-time seat availability updates</li>
+      <li>✅ Food ordering along with tickets</li>
+      <li>✅ Friendly 24/7 customer support</li>
+    </ul>
+  </div>
+
+  <!-- Call To Action -->
+  <div class="cta">
+    <h2>Ready for your next movie?</h2>
+    <p>
+      Book your tickets now and enjoy a seamless movie-going experience with us!
+    </p>
+
+
+  </div>
+
+</div>

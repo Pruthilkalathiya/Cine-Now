@@ -1,0 +1,85 @@
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>Contact Us</h1>
+    <p>
+      We’d love to hear from you! Whether you have a question about bookings,
+      feedback, or anything else, our team is ready to answer all your questions.
+    </p>
+  </div>
+
+  <!-- Contact Info -->
+  <div class="info-grid">
+    <div class="info-card">
+      <h2>📍 Our Location</h2>
+      <p>123 Movie Street, Film City, India</p>
+    </div>
+
+    <div class="info-card">
+      <h2>📞 Phone</h2>
+      <p>+91 98765 43210</p>
+    </div>
+
+    <div class="info-card">
+      <h2>📧 Email</h2>
+      <p>support@moviebookings.com</p>
+    </div>
+  </div>
+
+  <!-- Contact Form -->
+  <div class="form-container">
+    <h2>Send us a Message</h2>
+
+    <form (ngSubmit)="handleSubmit()">
+
+      <div>
+        <label>Full Name</label>
+        <input
+          type="text"
+          [(ngModel)]="form.fullName"
+          name="fullName"
+          required
+        />
+      </div>
+
+      <div>
+        <label>Email</label>
+        <input
+          type="email"
+          [(ngModel)]="form.email"
+          name="email"
+          required
+        />
+      </div>
+
+      <div>
+        <label>Message</label>
+        <textarea
+          rows="4"
+          [(ngModel)]="form.message"
+          name="message"
+          required
+        ></textarea>
+      </div>
+
+      <button type="submit">Send Message</button>
+
+    </form>
+  </div>
+
+  <!-- Map -->
+  <div class="map-section">
+    <h2>Find Us on the Map</h2>
+
+    <div class="map">
+      <iframe
+        title="map"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.9096229799406!2d72.8776556149005!3d19.076090987087437!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c6309a2a1c81%3A0x7b2a9f6aeb54b07!2sFilm%20City%2C%20Mumbai%2C%20India!5e0!3m2!1sen!2sin!4v1632133033772!5m2!1sen!2sin"
+        loading="lazy">
+      </iframe>
+    </div>
+
+  </div>
+
+</div>

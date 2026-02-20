@@ -17,7 +17,7 @@ db.once("open", () => console.log("✅ MongoDB connected successfully!"));
 // ---------------- Middleware ----------------
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: "http://localhost:4200",
     credentials: true,
   })
 );
@@ -155,10 +155,43 @@ app.get("/api/movies", async (req, res) => {
 });
 
 app.post("/movies", upload.single("poster"), async (req, res) => {
-  const data = new Movie({ ...req.body, poster: req.file.filename });
-  await data.save();
-  res.status(200).send("Movie added successfully");
+
+  try {
+
+    console.log("BODY:", req.body);
+    console.log("FILE:", req.file);
+
+    const data = new Movie({
+      movieName: req.body.movieName,
+      duration: req.body.duration,
+      genre: req.body.genre,
+      category: req.body.category,
+      rated: req.body.rated,
+      releaseDate: req.body.releaseDate,
+      cast: req.body.cast,
+      trailerLink: req.body.trailerLink,
+      description: req.body.description,
+      poster: req.file ? req.file.filename : ""
+    });
+
+    await data.save();
+
+    res.status(200).json({
+      message: "Movie added successfully"
+    });
+
+  } catch (error) {
+
+    console.error("ADD MOVIE ERROR:", error);
+
+    res.status(500).json({
+      message: "Failed to add movie"
+    });
+
+  }
+
 });
+
 
 app.put("/movies/:id", upload.single("poster"), async (req, res) => {
   const updateData = { ...req.body };
@@ -196,7 +229,9 @@ app.get("/bookings/:id", async (req, res) => {
 });
 
 // React fallback
-app.get("*", (req, res) => res.sendFile(path.join(__dirname, "../client/dist/index.html")));
+app.use((req, res) => {
+  res.sendFile(path.join(__dirname, "../client/dist/index.html"));
+});
 
 // Server
 const PORT = process.env.PORT || 5000;

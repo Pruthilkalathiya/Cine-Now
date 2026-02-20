@@ -1,0 +1,43 @@
+<app-carousel></app-carousel>
+
+<app-slider></app-slider>
+
+<div *ngIf="loading" class="loading">
+  Loading movies...
+</div>
+
+
+<!-- Category sections -->
+<div *ngIf="!loading">
+
+  <div *ngFor="let category of categories">
+
+    <!-- Category title -->
+    <h2 class="category-title">
+      {{ category }}
+    </h2>
+
+    <!-- Movies under category -->
+    <div class="movie-container">
+
+      <div
+        class="movie-card"
+        *ngFor="let movie of groupedMovies[category]"
+        (click)="openMovie(movie.movieName)"
+      >
+
+        <img
+          [src]="'http://localhost:5000/upload/' + movie.poster"
+        />
+
+        <h3>{{ movie.movieName }}</h3>
+
+        <p>{{ movie.genre }}</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

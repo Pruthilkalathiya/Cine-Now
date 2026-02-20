@@ -1,0 +1,70 @@
+/* ===== PAGE BACKGROUND ===== */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(to bottom right, #7c3aed, #ec4899);
+}
+
+/* ===== CARD ===== */
+.register-form {
+  background: white;
+  padding: 35px;
+  border-radius: 18px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+  width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ===== BLACK TEXT ON WHITE CARD ===== */
+.register-form h2,
+.register-form p,
+.register-form label {
+  color: #111827; /* Dark black */
+}
+
+/* ===== INPUTS ===== */
+.register-form input {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background: #f1f5f9;
+  color: #111827; /* Black text */
+  font-size: 14px;
+}
+
+/* Focus effect */
+.register-form input:focus {
+  outline: none;
+  border-color: #7c3aed;
+  box-shadow: 0 0 8px rgba(124, 58, 237, 0.3);
+}
+
+/* ===== BUTTON ===== */
+.register-form button {
+  padding: 12px;
+  background: linear-gradient(to right, #7c3aed, #9333ea);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.register-form button:hover {
+  transform: scale(1.05);
+}
+
+/* ===== LINK ===== */
+.register-form a {
+  color: #7c3aed;
+  font-weight: 500;
+}
+
+.register-form a:hover {
+  text-decoration: underline;
+}

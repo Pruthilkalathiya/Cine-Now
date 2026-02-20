@@ -1,0 +1,71 @@
+<div *ngIf="!movie" class="loading">
+  <p>Loading...</p>
+</div>
+
+<div *ngIf="movie" class="container">
+
+  <div class="top-section">
+
+    <!-- Poster -->
+    <div class="poster">
+      <img
+        [src]="'http://localhost:5000/upload/' + movie.poster"
+        [alt]="movie.movieName"
+      />
+    </div>
+
+    <!-- Details -->
+    <div class="details">
+
+      <h1>{{ movie.movieName }}</h1>
+
+      <p class="meta">
+        • {{ movie.duration }}
+        • {{ movie.genre }}
+        • {{ movie.rated }}
+        • {{ movie.releaseDate | date }}
+      </p>
+
+      <!-- Cast -->
+      <div class="cast">
+        <span
+          *ngFor="let actor of castArray"
+          class="badge"
+        >
+          {{ actor }}
+        </span>
+      </div>
+
+      <!-- Trailer -->
+      <a
+        *ngIf="movie.trailerLink"
+        [href]="movie.trailerLink"
+        target="_blank"
+        class="trailer"
+      >
+        Watch Trailer
+      </a>
+
+      <!-- Book Button (User only) -->
+      <button
+        *ngIf="role !== 'admin'"
+        class="book-btn"
+        (click)="bookNow()"
+      >
+        Book Now
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- Description -->
+  <div class="description">
+
+    <h3>Description</h3>
+
+    <p>{{ movie.description }}</p>
+
+  </div>
+
+</div>

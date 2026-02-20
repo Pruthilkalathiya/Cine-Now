@@ -1,0 +1,49 @@
+<div class="container">
+
+  <div *ngFor="let section of seatSections" class="section">
+
+    <h2>{{ section.name }} - Rs.{{ section.price }}</h2>
+
+    <div *ngFor="let rowData of section.rows" class="row">
+
+      <span class="row-label">{{ rowData.row }}</span>
+
+      <div class="seats">
+
+        <button
+          *ngFor="let seat of [].constructor(totalSeats); let i = index"
+
+          [disabled]="isBooked(rowData, i+1)"
+
+          (click)="toggleSeat(section.name, rowData.row, i+1, section.price, rowData)"
+
+          [class.booked]="isBooked(rowData, i+1)"
+
+          [class.selected]="isSelected(section.name, rowData.row, i+1)"
+
+          [class.available]="!isBooked(rowData, i+1) && !isSelected(section.name, rowData.row, i+1)"
+        >
+          {{ i+1 }}
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="summary">
+
+    <h3>Selected Seats:</h3>
+
+    <p>{{ selectedSeatNames }}</p>
+
+    <h3>Total Price: Rs. {{ totalPrice }}</h3>
+
+    <button class="book-btn" (click)="handleBooking()">
+      Book Now
+    </button>
+
+  </div>
+
+</div>

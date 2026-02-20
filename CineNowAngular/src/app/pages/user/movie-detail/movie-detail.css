@@ -1,0 +1,76 @@
+.container {
+  padding: 40px;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-size: 20px;
+}
+
+.top-section {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.poster img {
+  width: 300px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.details {
+  flex: 1;
+}
+
+.details h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.meta {
+  color: gray;
+  margin-bottom: 20px;
+}
+
+.cast {
+  margin-bottom: 20px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 5px 10px;
+  margin: 5px;
+  border: 1px solid #6366f1;
+  border-radius: 20px;
+  color: #6366f1;
+}
+
+.trailer {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.book-btn {
+  padding: 10px 20px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.book-btn:hover {
+  background: #1e40af;
+}
+
+.description {
+  margin-top: 40px;
+  border-top: 1px solid #ddd;
+  padding-top: 20px;
+}

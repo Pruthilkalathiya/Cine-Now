@@ -1,0 +1,122 @@
+<div class="container">
+
+  <form
+    (ngSubmit)="onSubmit()"
+    #movieForm="ngForm"
+    enctype="multipart/form-data"
+    class="form-box"
+  >
+
+    <!-- Movie Name -->
+    <input
+      type="text"
+      name="movieName"
+      [(ngModel)]="movieData.movieName"
+      placeholder="Movie Name"
+      required
+    />
+
+    <!-- Duration -->
+    <input
+      type="text"
+      name="duration"
+      [(ngModel)]="movieData.duration"
+      placeholder="Duration (Ex: 2h 30m)"
+      required
+    />
+
+    <!-- Genre -->
+    <select
+      name="genre"
+      [(ngModel)]="movieData.genre"
+      required
+    >
+      <option value="">Select Genre</option>
+      <option value="Action">Action</option>
+      <option value="Comedy">Comedy</option>
+      <option value="Drama">Drama</option>
+      <option value="Romance">Romance</option>
+      <option value="Horror">Horror</option>
+      <option value="Fantasy">Fantasy</option>
+    </select>
+
+    <!-- Category -->
+    <select
+      name="category"
+      [(ngModel)]="movieData.category"
+      required
+    >
+      <option value="">Select Category</option>
+      <option value="Bollywood">Bollywood</option>
+      <option value="Hollywood">Hollywood</option>
+      <option value="Tollywood">Tollywood</option>
+      <option value="Gujarati">Gujarati</option>
+      <option value="Independent">Independent</option>
+    </select>
+
+    <!-- Rating -->
+    <select
+      name="rated"
+      [(ngModel)]="movieData.rated"
+      required
+    >
+      <option value="">Select Rating</option>
+      <option value="U">U</option>
+      <option value="UA">UA</option>
+      <option value="A">A</option>
+      <option value="S">S</option>
+    </select>
+
+    <!-- Release Date -->
+    <input
+      type="date"
+      name="releaseDate"
+      [(ngModel)]="movieData.releaseDate"
+      required
+    />
+
+    <!-- Cast -->
+    <input
+      type="text"
+      name="cast"
+      [(ngModel)]="movieData.cast"
+      placeholder="Cast (comma separated)"
+      required
+    />
+
+    <!-- Trailer -->
+    <input
+      type="text"
+      name="trailerLink"
+      [(ngModel)]="movieData.trailerLink"
+      placeholder="Trailer Link"
+    />
+
+    <!-- Description -->
+    <textarea
+      name="description"
+      [(ngModel)]="movieData.description"
+      placeholder="Description"
+      rows="4"
+    ></textarea>
+
+    <!-- Poster Upload -->
+    <input
+      type="file"
+      name="poster"
+      accept="image/*"
+      (change)="onFileChange($event)"
+      required
+    />
+
+    <!-- Submit -->
+    <button
+      type="submit"
+      [disabled]="movieForm.invalid"
+    >
+      Add Movie
+    </button>
+
+  </form>
+
+</div>

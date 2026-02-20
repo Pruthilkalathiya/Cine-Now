@@ -1,0 +1,15 @@
+<div class="form-container">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+    <input type="text" formControlName="show_name" placeholder="Show Name" />
+    <input type="text" formControlName="place" placeholder="Place" />
+    <input type="number" formControlName="ticket_price" placeholder="Ticket Price" />
+    <input type="text" formControlName="genre" placeholder="Genre" />
+    <input type="text" formControlName="category" placeholder="Category" />
+    <textarea formControlName="description" placeholder="Description"></textarea>
+
+    <input type="file" (change)="onFileChange($event)" />
+
+    <button type="submit">Submit</button>
+  </form>
+</div>

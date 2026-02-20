@@ -1,0 +1,32 @@
+<div class="carousel-container">
+
+  <div class="carousel-wrapper">
+    <img
+      *ngFor="let image of images; let i = index"
+      [src]="image"
+      [class.active]="i === currentIndex"
+      class="carousel-image"
+    />
+  </div>
+
+  <div class="hero-text">
+  <h1>Experience Movies Like Never Before</h1>
+  <p>Book tickets instantly • Choose seats • Enjoy cinema</p>
+  <button routerLink="/services">
+  Explore Now
+</button>
+
+
+</div>
+
+
+  <!-- Dots -->
+  <div class="dots">
+    <span
+      *ngFor="let image of images; let i = index"
+      (click)="goToSlide(i)"
+      [class.active-dot]="i === currentIndex">
+    </span>
+  </div>
+
+</div>

@@ -1,0 +1,25 @@
+.date-picker {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 30px 0;
+}
+
+.date-picker input {
+  padding: 12px 20px;
+  border-radius: 30px;
+  border: 2px solid #e0e0e0;
+  font-size: 16px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.date-picker input:hover {
+  border-color: #a855f7;
+}
+
+.date-picker input:focus {
+  border-color: #9333ea;
+  box-shadow: 0 0 10px rgba(147, 51, 234, 0.3);
+}

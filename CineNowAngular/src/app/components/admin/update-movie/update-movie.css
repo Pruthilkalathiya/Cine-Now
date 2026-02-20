@@ -1,0 +1,115 @@
+.container {
+  padding: 40px;
+}
+
+h2 {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.form-box {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 500px;
+  margin: auto;
+  border: 2px solid #ddd;
+  padding: 25px;
+  border-radius: 10px;
+  background-color: #fff;
+}
+
+input,
+textarea {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #6c63ff;
+  outline: none;
+  box-shadow: 0 0 5px rgba(108, 99, 255, 0.4);
+}
+
+textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.btn-update {
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  background-color: #6c63ff;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-update:hover {
+  background-color: #574fd6;
+}
+
+.btn-delete {
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  background-color: #dc3545;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-delete:hover {
+  background-color: #b52a37;
+}
+
+/* Select dropdown */
+.container select {
+
+  width: 100%;
+  padding: 14px;
+
+  border-radius: 10px;
+  border: 1px solid #475569;
+
+  background-color: #1e293b !important;
+  color: #ffffff !important;
+
+  font-size: 16px;
+
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+}
+
+/* Selected text color */
+.container select:focus,
+.container select:active {
+
+  color: #ffffff !important;
+  background-color: #1e293b !important;
+
+}
+
+/* Dropdown option list */
+.container select option {
+
+  background-color: #ffffff;
+  color: #000000;
+
+}

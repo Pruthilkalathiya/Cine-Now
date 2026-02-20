@@ -1,0 +1,30 @@
+<div class="container">
+  <h1>My Bookings</h1>
+
+  <!-- Error -->
+  <p *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </p>
+
+  <!-- No Bookings -->
+  <p *ngIf="bookings.length === 0 && !errorMessage">
+    You have no bookings yet.
+  </p>
+
+  <!-- Booking List -->
+  <div *ngIf="bookings.length > 0" class="booking-list">
+
+    <div
+      *ngFor="let b of bookings"
+      class="booking-card"
+    >
+      <h2>{{ b.movieName }}</h2>
+      <p>📅 Date: {{ b.date }}</p>
+      <p>⏰ Show Time: {{ b.showTime }}</p>
+      <p>🎬 Cinema: {{ b.cinemaName }}</p>
+      <p>💺 Seats: {{ b.seats.join(', ') }}</p>
+      <p>💰 Total Price: ₹{{ b.totalPrice }}</p>
+    </div>
+
+  </div>
+</div>

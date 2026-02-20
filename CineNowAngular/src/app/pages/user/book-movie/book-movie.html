@@ -1,0 +1,8 @@
+<app-date-picker
+  [selectedDate]="selectedDate"
+  (dateChange)="onDateChange($event)">
+</app-date-picker>
+
+<app-movie-shows
+  [date]="selectedDate">
+</app-movie-shows>
